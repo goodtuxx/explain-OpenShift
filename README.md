@@ -1,95 +1,93 @@
-# Explica oc
+# Explain OpenShift
 
 [Português](#português) | [English](#english)
 
 ## Português
 
-Página que explica comandos `oc` do OpenShift pedaço por pedaço, em português, no estilo do explainshell.com.
+Cole um comando `oc` ou `kubectl` e veja o que a documentação oficial diz de cada pedaço: subcomando, argumento, flag, pipe e redirecionamento. É a ideia do [explainshell.com](https://explainshell.com), voltada ao OpenShift e ao Kubernetes.
 
-Você cola um comando e vê o que a documentação oficial diz de cada subcomando, argumento e flag, com a fonte de cada texto.
+Acesse: https://goodtuxx.github.io/explain-OpenShift/
 
 ### Como usar
 
-1. Baixe o `index.html`.
-2. Abra no navegador.
-
-Não precisa instalar nada e funciona sem internet. Nenhum comando é executado.
+Use pelo link acima ou baixe o `index.html` e abra no navegador. Não precisa instalar nada e funciona sem internet. Nenhum comando é executado e o que você cola não sai do seu computador.
 
 Para clonar e abrir no Linux:
 
 ```
-git clone git@github.com:goodtuxx/explain-OpenShift.git
+git clone https://github.com/goodtuxx/explain-OpenShift.git
 xdg-open explain-OpenShift/index.html
 ```
 
-### O que tem
+### O que explica
 
-- Documentação do OpenShift 4.18 e 4.22
-- Textos em português ou no inglês original
-- Opção de ver só o que está na documentação da Red Hat
-- Exemplos oficiais separados por temas de estudo para a EX280
-- Busca na lista de comandos
+- Comandos `oc`, com a documentação do OpenShift 4.18 e 4.22
+- Comandos `kubectl`, com a referência do Kubernetes 1.31 e 1.35
+- Sintaxe do shell (`|`, `>`, `2>&1`, `&&`, `$( )` e outros), com o manual do GNU Bash
+
+Cada explicação mostra a fonte. Os textos podem ser lidos em português ou no inglês original, e dá para ver só o que está na documentação da Red Hat. A página também traz exemplos oficiais por tema e uma busca por comandos.
 
 ### Limites
 
 - A tradução para o português não é oficial. Na dúvida, vale o texto original.
-- A lista de flags não é completa. Para conferir, use `oc <comando> --help`.
+- A lista de flags do `oc` não é completa. Para conferir, use `oc <comando> --help`.
 - Algumas flags aparecem nos exemplos da documentação, mas sem descrição. A página avisa quando isso acontece.
+- Outros programas na mesma linha, como `grep` e `jq`, são identificados, mas não explicados.
 
 ### Fontes e licenças
 
 - [Documentação do OpenShift](https://github.com/openshift/openshift-docs): Apache 2.0
-- [Documentação do Kubernetes](https://github.com/kubernetes/website) 1.31 e 1.35: CC BY 4.0
+- [Documentação do Kubernetes](https://github.com/kubernetes/website): CC BY 4.0
+- [Manual do GNU Bash](https://www.gnu.org/software/bash/manual/): trechos curtos citados, GNU FDL 1.3
 - [Fontes Red Hat Display, Text e Mono](https://github.com/RedHatOfficial/RedHatFont): SIL OFL 1.1
 
 Os textos foram extraídos, reorganizados e traduzidos para o português.
 
-Projeto pessoal de estudo, sem vínculo com a Red Hat.
+Projeto pessoal, sem vínculo com a Red Hat, o Kubernetes ou o explainshell.com.
 
 ---
 
 ## English
 
-A page that explains OpenShift `oc` commands piece by piece, in the style of explainshell.com.
+Paste an `oc` or `kubectl` command and see what the official documentation says about each piece: subcommand, argument, flag, pipe and redirection. It is the idea behind [explainshell.com](https://explainshell.com), applied to OpenShift and Kubernetes.
 
-Paste a command and see what the official documentation says about each subcommand, argument and flag, with the source of each text.
-
-The interface is in Portuguese. Documentation texts can be switched to the original English in the "Idioma da documentação" menu.
+Try it: https://goodtuxx.github.io/explain-OpenShift/
 
 ### How to use
 
-1. Download `index.html`.
-2. Open it in your browser.
-
-There is nothing to install and it works offline. No command is ever executed.
+Use the link above, or download `index.html` and open it in your browser. There is nothing to install and it works offline. No command is ever executed, and what you paste does not leave your computer.
 
 To clone and open it on Linux:
 
 ```
-git clone git@github.com:goodtuxx/explain-OpenShift.git
+git clone https://github.com/goodtuxx/explain-OpenShift.git
 xdg-open explain-OpenShift/index.html
 ```
 
-### What is included
+### What it explains
 
-- OpenShift 4.18 and 4.22 documentation
-- Texts in Portuguese or in the original English
-- Option to show only what is in the Red Hat documentation
-- Official examples grouped by EX280 study topics
-- Search across the command list
+- `oc` commands, using the OpenShift 4.18 and 4.22 documentation
+- `kubectl` commands, using the Kubernetes 1.31 and 1.35 reference
+- Shell syntax (`|`, `>`, `2>&1`, `&&`, `$( )` and others), using the GNU Bash manual
+
+Every explanation shows its source. Texts can be read in Portuguese or in the original English, and you can choose to see only what is in the Red Hat documentation. The page also has official examples by topic and a command search.
+
+The interface is in Portuguese. To read the documentation texts in English, use the "Idioma da documentação" menu.
 
 ### Limitations
 
 - The Portuguese translation is not official. When in doubt, the original text prevails.
-- The flag list is not complete. To check, use `oc <command> --help`.
+- The `oc` flag list is not complete. To check, use `oc <command> --help`.
 - Some flags appear in the documentation examples without a description. The page says so when that happens.
+- Other programs on the same line, such as `grep` and `jq`, are identified but not explained.
 
 ### Sources and licenses
 
 - [OpenShift documentation](https://github.com/openshift/openshift-docs): Apache 2.0
-- [Kubernetes documentation](https://github.com/kubernetes/website) 1.31 and 1.35: CC BY 4.0
+- [Kubernetes documentation](https://github.com/kubernetes/website): CC BY 4.0
+- [GNU Bash manual](https://www.gnu.org/software/bash/manual/): short quoted excerpts, GNU FDL 1.3
 - [Red Hat Display, Text and Mono fonts](https://github.com/RedHatOfficial/RedHatFont): SIL OFL 1.1
 
 The texts were extracted, reorganized and translated into Portuguese.
 
-Personal study project, not affiliated with Red Hat.
+Personal project, not affiliated with Red Hat, Kubernetes or explainshell.com.
