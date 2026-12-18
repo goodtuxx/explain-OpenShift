@@ -520,7 +520,7 @@ const quebra = t => esc(t).replace(/(^|\s)(--?[A-Za-z][\w-]*=?)/g, '$1<span clas
 const NOME = { cmd: 'comando', arg: 'argumento', op: 'shell', ext: 'outro programa', erro: 'não encontrado na documentação', dentro: 'no contêiner' };
 const AV = { erro: 'Erro.', aviso: 'Atenção.', dica: 'Nota.' };
 const box = $('#cmd'), ver = $('#ver'), lang = $('#lang'), fontes = $('#fontes'), vista = $('#vista');
-let D, OC, r = null, on = -1, rec = [];
+let D, OC, r = null, on = -1, rec = [], pronto = false;
 const L = t => t[lang.value] ?? t.pt;
 const le = (k, d) => { try { return JSON.parse(localStorage.getItem('explica-oc-' + k)) ?? d; } catch { return d; } };
 const grava = (k, v) => { try { localStorage.setItem('explica-oc-' + k, JSON.stringify(v)); } catch {} };
@@ -547,6 +547,7 @@ function mostra() {
   }).join('');
   lado(); liga(r.itens.findIndex(i => i.k === 'flag' || i.k === 'arg' || i.k === 'erro'));
   grava('ver', ver.value); if (!sigilo(src)) grava('cmd', src);
+  if (pronto) endereco();
 }
 function lado() {
   const v = ver.value, V = '4.' + v, pt = lang.value === 'pt', tit = (a, b) => pt ? `${a}<small lang="en">${b}</small>` : b, feitos = new Set(); let h = '';
@@ -632,11 +633,37 @@ mesa.addEventListener('focusin', e => { const i = idx(e); if (i >= 0) liga(i); }
 mesa.addEventListener('click', e => { const i = idx(e); if (i < 0) return; liga(i); if (e.target.closest('#vista')) $(`#linhas [data-i="${i}"]`).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
 const ro = new ResizeObserver(fio); ro.observe(mesa);
 
+// Parâmetros aceitos na QueryString, como no explainshell: ?cmd=oc+get+pods&ver=22&lang=pt&fontes=2
+const OPCOES = { ver: ['18', '22'], lang: ['pt', 'en'], fontes: ['1', '2'] };
+const PADRAO = { ver: '22', lang: 'pt', fontes: '2' };
+const CAMPO = { ver: '#ver', lang: '#lang', fontes: '#fontes' };
+function lerURL() {
+  const p = new URLSearchParams(location.search), o = {};
+  if (p.has('cmd')) o.cmd = p.get('cmd').replace(/\r\n?/g, '\n');
+  for (const k of ['ver', 'lang', 'fontes']) { const x = p.get(k); if (x !== null && OPCOES[k].includes(x)) o[k] = x; }
+  return o;
+}
+let urlTimer = 0;
+function endereco() {
+  clearTimeout(urlTimer);
+  urlTimer = setTimeout(() => {
+    const p = new URLSearchParams(location.search), c = box.value, ok = c.trim() && !sigilo(c);
+    if (ok) p.set('cmd', c); else p.delete('cmd');
+    for (const k of ['ver', 'lang', 'fontes']) { const v = $(CAMPO[k]).value; if (ok && v !== PADRAO[k]) p.set(k, v); else p.delete(k); }
+    const s = p.toString(), u = location.pathname + (s ? '?' + s : '') + location.hash, a = location.pathname + location.search + location.hash;
+    if (u !== a) try { history.replaceState(null, '', u); } catch {}
+  }, 250);
+}
+
 function comeca(d) {
-  rec = le('rec', []); ver.value = d.ver || le('ver', '22'); lang.value = d.lang || le('lang', 'pt'); fontes.value = d.fontes || le('fontes', '2');
-  box.value = d.cmd ?? (le('cmd', '') || 'kubectl get pods -o wide');
+  d = d || {}; const q = lerURL(), url = 'cmd' in q, v = k => k in q ? q[k] : d[k];
+  rec = le('rec', []);
+  ver.value = OPCOES.ver.includes(v('ver')) ? v('ver') : url ? PADRAO.ver : le('ver', PADRAO.ver);
+  lang.value = OPCOES.lang.includes(v('lang')) ? v('lang') : url ? PADRAO.lang : le('lang', PADRAO.lang);
+  fontes.value = OPCOES.fontes.includes(v('fontes')) ? v('fontes') : url ? PADRAO.fontes : le('fontes', PADRAO.fontes);
+  box.value = v('cmd') ?? (le('cmd', '') || 'kubectl get pods -o wide');
   vista.innerHTML = '<span class="nota" id="carga">Carregando os dados da documentação…</span>';
-  Promise.resolve().then(() => JSON.parse(document.getElementById('oc-json').textContent)).then(j => { D = j; OC = criaOC(D, APELIDOS); mostra(); recentes(); listas(); filtra(); }).catch(e => { vista.innerHTML = '<span class="nota">Não consegui carregar os dados da documentação. Recarregue a página.</span>'; console.error(e); });
+  Promise.resolve().then(() => JSON.parse(document.getElementById('oc-json').textContent)).then(j => { D = j; OC = criaOC(D, APELIDOS); pronto = true; mostra(); recentes(); listas(); filtra(); }).catch(e => { vista.innerHTML = '<span class="nota">Não consegui carregar os dados da documentação. Recarregue a página.</span>'; console.error(e); });
 }
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ cmd: sigilo(box.value) ? undefined : box.value, ver: ver.value, lang: lang.value, fontes: fontes.value }));

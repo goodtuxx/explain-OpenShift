@@ -19,6 +19,31 @@ git clone https://github.com/goodtuxx/explain-OpenShift.git
 xdg-open explain-OpenShift/index.html
 ```
 
+### Compartilhar um comando pelo link
+
+Assim como o [explainshell.com](https://explainshell.com), a página aceita o comando na URL, no parâmetro `cmd`. Ao usar a página, o endereço é atualizado automaticamente, então dá para copiar a barra de endereços para compartilhar exatamente o que você está vendo:
+
+```
+https://goodtuxx.github.io/explain-OpenShift/?cmd=kubectl%20get%20pods
+```
+
+Outros parâmetros:
+
+| Parâmetro | Valores | O que faz |
+|---|---|---|
+| `cmd` | qualquer comando `oc` ou `kubectl` | comando a explicar |
+| `ver` | `22` (padrão) ou `18` | versão da documentação (OpenShift 4.22/Kubernetes 1.35 ou 4.18/Kubernetes 1.31) |
+| `lang` | `pt` (padrão) ou `en` | idioma dos textos da documentação |
+| `fontes` | `2` (padrão) ou `1` | `1` mostra só a documentação da Red Hat |
+
+Exemplo com todos os parâmetros:
+
+```
+https://goodtuxx.github.io/explain-OpenShift/?cmd=oc%20get%20pods%20-n%20default&ver=18&lang=en&fontes=1
+```
+
+Comandos que parecem conter segredos (como `--token`, `--password` ou `--from-literal`) não são colocados na URL.
+
 ### O que explica
 
 - Comandos `oc`, com a documentação do OpenShift 4.18 e 4.22
@@ -63,6 +88,31 @@ To clone and open it on Linux:
 git clone https://github.com/goodtuxx/explain-OpenShift.git
 xdg-open explain-OpenShift/index.html
 ```
+
+### Sharing a command by link
+
+Like [explainshell.com](https://explainshell.com), the page accepts the command in the URL, in the `cmd` parameter. As you use the page, the address is updated automatically, so you can copy the address bar to share exactly what you are looking at:
+
+```
+https://goodtuxx.github.io/explain-OpenShift/?cmd=kubectl%20get%20pods
+```
+
+Other parameters:
+
+| Parameter | Values | What it does |
+|---|---|---|
+| `cmd` | any `oc` or `kubectl` command | command to explain |
+| `ver` | `22` (default) or `18` | documentation version (OpenShift 4.22/Kubernetes 1.35 or 4.18/Kubernetes 1.31) |
+| `lang` | `pt` (default) or `en` | language of the documentation texts |
+| `fontes` | `2` (default) or `1` | `1` shows Red Hat documentation only |
+
+Example with every parameter:
+
+```
+https://goodtuxx.github.io/explain-OpenShift/?cmd=oc%20get%20pods%20-n%20default&ver=18&lang=en&fontes=1
+```
+
+Commands that look like they contain secrets (such as `--token`, `--password` or `--from-literal`) are not put in the URL.
 
 ### What it explains
 
